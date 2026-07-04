@@ -1,0 +1,1380 @@
+{
+  "name": "MailPilot",
+  "nodes": [
+    {
+      "parameters": {
+        "operation": "getAll",
+        "filters": {
+          "receivedAfter": "={{ $now.minus({ days: 1 }).toISO() }}",
+          "receivedBefore": "={{ $now.toISO() }}"
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        192,
+        0
+      ],
+      "id": "3601510c-3778-4900-8804-59c27f7a835e",
+      "name": "Get many messages",
+      "webhookId": "7bf760c0-d0ff-4d9a-9700-a3d84e1e6fdc",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "TnSz9WPxIooCRJHb",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "6756589764",
+        "text": "=🤖 MailPilot AI Digest\n\n{{ $json.content.parts[0].text }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        2192,
+        560
+      ],
+      "id": "bc1c1d7f-af64-4bb4-98f8-4d021df0a835",
+      "name": "Send a text message",
+      "webhookId": "6c5444f5-785b-413f-bb50-d63d54ba1f21",
+      "credentials": {
+        "telegramApi": {
+          "id": "1iE0g5Ns2YhpEzs1",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d2eccf26-de3d-4c70-b046-f39dc547fb1a",
+              "name": "Received_In",
+              "value": "ak.30.dmass@gmail.com",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        416,
+        0
+      ],
+      "id": "2f95620b-fc85-4a03-8bd6-09b579c13f20",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "limit": 5,
+        "filters": {
+          "receivedAfter": "={{ $now.minus({ days: 1 }).toISO() }}",
+          "receivedBefore": "={{ $now.toISO() }}"
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        192,
+        192
+      ],
+      "id": "4dc66c3e-1562-4d00-9a44-b246f1bef4ea",
+      "name": "Get many messages1",
+      "webhookId": "6751e80b-075a-4f09-b425-66bebf9edf79",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "TnSz9WPxIooCRJHb",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "fd17a618-551a-499d-88af-5d574c591f1c",
+              "name": "Received_In",
+              "value": "akash36alone@gmail.com",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        416,
+        192
+      ],
+      "id": "92c0052c-0459-4800-a641-cf8176ccdf84",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-2.5-flash",
+          "mode": "list",
+          "cachedResultName": "models/gemini-2.5-flash"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=You are MailPilot AI.\n\nAnalyze all emails provided.\n\nIgnore:\n\n* Advertisements\n* Promotions\n* Social media notifications\n* OTP emails\n* Google security alerts\n* Duplicate emails\n\nPrioritize:\n\n* Job alerts\n* Interview invitations\n* College communications\n* Event invitations\n* Meeting reminders\n* Financial statements\n* Banking alerts\n* Important account notifications\n\nGroup emails into:\n\n🔴 IMPORTANT\n🟡 TASKS\n📅 EVENTS\nℹ️ UPDATES\n\nFor each email provide:\n\nReceived In:\nFrom:\nSubject:\nSummary:\n\nKeep summaries concise and professional.\n\nEmails:\n\n{{ JSON.stringify($json.data) }}\n"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        1680,
+        560
+      ],
+      "id": "874340ab-3456-4ec8-8818-978a34764b64",
+      "name": "Message a model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "nHMvxIn8mQgW6zGO",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "numberInputs": 7
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        1232,
+        480
+      ],
+      "id": "e1a13272-85c2-485e-8b70-ef0d7ed40546",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        1472,
+        560
+      ],
+      "id": "5fed7b9d-cc42-46bb-bf5a-5d9867ae6681",
+      "name": "Aggregate"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "e41a3686-9cb5-49de-8a10-4e356fba2d03",
+              "leftValue": "={{ $json.From }}",
+              "rightValue": "no-reply@accounts.google.com",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              }
+            },
+            {
+              "id": "1bc1fb17-6bed-4ebb-9d63-1672fd8a156d",
+              "leftValue": "={{ JSON.stringify($json.labels) }}",
+              "rightValue": "CATEGORY_PROMOTIONS",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              }
+            },
+            {
+              "id": "d4d0c4ca-08e0-4608-8a1b-21962732d70e",
+              "leftValue": "={{ JSON.stringify($json.labels) }}",
+              "rightValue": "CATEGORY_SOCIAL",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        656,
+        0
+      ],
+      "id": "73ac402d-08c6-4a91-8322-abfaa3f7766e",
+      "name": "Filter"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "e41a3686-9cb5-49de-8a10-4e356fba2d03",
+              "leftValue": "={{ $json.From }}",
+              "rightValue": "no-reply@accounts.google.com",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              }
+            },
+            {
+              "id": "1bc1fb17-6bed-4ebb-9d63-1672fd8a156d",
+              "leftValue": "={{ JSON.stringify($json.labels) }}",
+              "rightValue": "CATEGORY_PROMOTIONS",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              }
+            },
+            {
+              "id": "d4d0c4ca-08e0-4608-8a1b-21962732d70e",
+              "leftValue": "={{ JSON.stringify($json.labels) }}",
+              "rightValue": "CATEGORY_SOCIAL",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        656,
+        192
+      ],
+      "id": "7b734704-3b86-4e02-9d08-a6ef4e38df27",
+      "name": "Filter1"
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "limit": 5,
+        "filters": {
+          "receivedAfter": "={{ $now.minus({ days: 1 }).toISO() }}",
+          "receivedBefore": "={{ $now.toISO() }}"
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        192,
+        384
+      ],
+      "id": "ab3119a0-f3e3-4e35-bb5b-54e99c5715ab",
+      "name": "Get many messages2",
+      "webhookId": "6751e80b-075a-4f09-b425-66bebf9edf79",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "TnSz9WPxIooCRJHb",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "fd17a618-551a-499d-88af-5d574c591f1c",
+              "name": "Received_In",
+              "value": "akashpersonal2005@gmail.com",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        432,
+        384
+      ],
+      "id": "45ccbbd3-0d0d-48a7-ade7-b7569b61986d",
+      "name": "Edit Fields2"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "e41a3686-9cb5-49de-8a10-4e356fba2d03",
+              "leftValue": "={{ $json.From }}",
+              "rightValue": "no-reply@accounts.google.com",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              }
+            },
+            {
+              "id": "1bc1fb17-6bed-4ebb-9d63-1672fd8a156d",
+              "leftValue": "={{ JSON.stringify($json.labels) }}",
+              "rightValue": "CATEGORY_PROMOTIONS",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              }
+            },
+            {
+              "id": "d4d0c4ca-08e0-4608-8a1b-21962732d70e",
+              "leftValue": "={{ JSON.stringify($json.labels) }}",
+              "rightValue": "CATEGORY_SOCIAL",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        672,
+        384
+      ],
+      "id": "08a3e8fc-263e-4cee-8889-f88720529f49",
+      "name": "Filter2"
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "limit": 5,
+        "filters": {
+          "receivedAfter": "={{ $now.minus({ days: 1 }).toISO() }}",
+          "receivedBefore": "={{ $now.toISO() }}"
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        192,
+        576
+      ],
+      "id": "e0202918-0dca-49cf-9731-dacda3283c9e",
+      "name": "Get many messages3",
+      "webhookId": "6751e80b-075a-4f09-b425-66bebf9edf79",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "TnSz9WPxIooCRJHb",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "fd17a618-551a-499d-88af-5d574c591f1c",
+              "name": "Received_In",
+              "value": "akashstudies19@gmail.com",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        416,
+        576
+      ],
+      "id": "374a003d-6641-4f0a-9974-9a46576dd316",
+      "name": "Edit Fields3"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "e41a3686-9cb5-49de-8a10-4e356fba2d03",
+              "leftValue": "={{ $json.From }}",
+              "rightValue": "no-reply@accounts.google.com",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              }
+            },
+            {
+              "id": "1bc1fb17-6bed-4ebb-9d63-1672fd8a156d",
+              "leftValue": "={{ JSON.stringify($json.labels) }}",
+              "rightValue": "CATEGORY_PROMOTIONS",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              }
+            },
+            {
+              "id": "d4d0c4ca-08e0-4608-8a1b-21962732d70e",
+              "leftValue": "={{ JSON.stringify($json.labels) }}",
+              "rightValue": "CATEGORY_SOCIAL",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        672,
+        576
+      ],
+      "id": "01154d21-35d9-4e8e-aad3-5407d3edfdae",
+      "name": "Filter3"
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "limit": 5,
+        "filters": {
+          "receivedAfter": "={{ $now.minus({ days: 1 }).toISO() }}",
+          "receivedBefore": "={{ $now.toISO() }}"
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        192,
+        752
+      ],
+      "id": "c3b01c95-9dba-4e52-9ad2-e695ec6f97ff",
+      "name": "Get many messages4",
+      "webhookId": "6751e80b-075a-4f09-b425-66bebf9edf79",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "TnSz9WPxIooCRJHb",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "fd17a618-551a-499d-88af-5d574c591f1c",
+              "name": "Received_In",
+              "value": "akashdmass3005@gmail.com",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        416,
+        752
+      ],
+      "id": "4c8e4088-0418-4c89-8096-cb352eb14781",
+      "name": "Edit Fields4"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "e41a3686-9cb5-49de-8a10-4e356fba2d03",
+              "leftValue": "={{ $json.From }}",
+              "rightValue": "no-reply@accounts.google.com",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              }
+            },
+            {
+              "id": "1bc1fb17-6bed-4ebb-9d63-1672fd8a156d",
+              "leftValue": "={{ JSON.stringify($json.labels) }}",
+              "rightValue": "CATEGORY_PROMOTIONS",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              }
+            },
+            {
+              "id": "d4d0c4ca-08e0-4608-8a1b-21962732d70e",
+              "leftValue": "={{ JSON.stringify($json.labels) }}",
+              "rightValue": "CATEGORY_SOCIAL",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        688,
+        752
+      ],
+      "id": "956263fa-3f88-4384-88fc-1365b07429a0",
+      "name": "Filter4"
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "limit": 5,
+        "filters": {
+          "receivedAfter": "={{ $now.minus({ days: 1 }).toISO() }}",
+          "receivedBefore": "={{ $now.toISO() }}"
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        192,
+        944
+      ],
+      "id": "5c9ea066-d45d-4c9c-bc2c-3ce26f4e64d6",
+      "name": "Get many messages5",
+      "webhookId": "6751e80b-075a-4f09-b425-66bebf9edf79",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "TnSz9WPxIooCRJHb",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "fd17a618-551a-499d-88af-5d574c591f1c",
+              "name": "Received_In",
+              "value": "akashdmass3005@gmail.com",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        416,
+        944
+      ],
+      "id": "ef21b90c-0954-4bb8-85ff-af6ae7d316c5",
+      "name": "Edit Fields5"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "e41a3686-9cb5-49de-8a10-4e356fba2d03",
+              "leftValue": "={{ $json.From }}",
+              "rightValue": "no-reply@accounts.google.com",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              }
+            },
+            {
+              "id": "1bc1fb17-6bed-4ebb-9d63-1672fd8a156d",
+              "leftValue": "={{ JSON.stringify($json.labels) }}",
+              "rightValue": "CATEGORY_PROMOTIONS",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              }
+            },
+            {
+              "id": "d4d0c4ca-08e0-4608-8a1b-21962732d70e",
+              "leftValue": "={{ JSON.stringify($json.labels) }}",
+              "rightValue": "CATEGORY_SOCIAL",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        704,
+        944
+      ],
+      "id": "e9e43fc2-ee9d-48df-97ef-2990f31ccd24",
+      "name": "Filter5"
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "limit": 5,
+        "filters": {
+          "receivedAfter": "={{ $now.minus({ days: 1 }).toISO() }}",
+          "receivedBefore": "={{ $now.toISO() }}"
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        192,
+        1152
+      ],
+      "id": "1fc5a22d-a537-4317-97c9-b483d264b1e2",
+      "name": "Get many messages6",
+      "webhookId": "6751e80b-075a-4f09-b425-66bebf9edf79",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "TnSz9WPxIooCRJHb",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "fd17a618-551a-499d-88af-5d574c591f1c",
+              "name": "Received_In",
+              "value": "akashv.aids23@veltechmultitech.org",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        432,
+        1152
+      ],
+      "id": "22a7cdbd-9489-4860-a951-e59948dc2aed",
+      "name": "Edit Fields6"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "e41a3686-9cb5-49de-8a10-4e356fba2d03",
+              "leftValue": "={{ $json.From }}",
+              "rightValue": "no-reply@accounts.google.com",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              }
+            },
+            {
+              "id": "1bc1fb17-6bed-4ebb-9d63-1672fd8a156d",
+              "leftValue": "={{ JSON.stringify($json.labels) }}",
+              "rightValue": "CATEGORY_PROMOTIONS",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              }
+            },
+            {
+              "id": "d4d0c4ca-08e0-4608-8a1b-21962732d70e",
+              "leftValue": "={{ JSON.stringify($json.labels) }}",
+              "rightValue": "CATEGORY_SOCIAL",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        704,
+        1152
+      ],
+      "id": "a9287afd-bbd2-4245-be1a-c2927a431251",
+      "name": "Filter6"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 20
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -544,
+        592
+      ],
+      "id": "46848bc9-c4c8-44c9-87df-790a1307e854",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1Z9MiXsggOvK8snZEro1JZO13y6CFfbXtRH3fPPJquis",
+          "mode": "list",
+          "cachedResultName": "MailPilot History",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Z9MiXsggOvK8snZEro1JZO13y6CFfbXtRH3fPPJquis/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Z9MiXsggOvK8snZEro1JZO13y6CFfbXtRH3fPPJquis/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Date": "={{ $json.Date }}",
+            "Total Emails": "={{ $json.Total_Emails }}",
+            "Digest": "={{ $json.Digest }}",
+            "Execution_ID": "={{ $execution.id }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Total Emails",
+              "displayName": "Total Emails",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Digest",
+              "displayName": "Digest",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Execution_ID",
+              "displayName": "Execution_ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2400,
+        560
+      ],
+      "id": "0ac4e48e-3d41-43a0-bdb2-9ae79a211f71",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "ATIL96sF4KywVOI6",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6bd48641-95fd-41cf-abc6-d92bcd1734f1",
+              "name": "Date",
+              "value": "={{ $now.toFormat('yyyy-MM-dd HH:mm') }}",
+              "type": "string"
+            },
+            {
+              "id": "3333d056-9b69-4cd3-8d09-92daf3f49ec8",
+              "name": "Total_Emails",
+              "value": "={{ $json.data ? $json.data.length : 0 }}",
+              "type": "string"
+            },
+            {
+              "id": "59bf1fc1-265e-4aec-82a5-0a1fbf9aa992",
+              "name": "Digest",
+              "value": "={{ $json.content.parts[0].text }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2000,
+        560
+      ],
+      "id": "822ea363-ab46-4e74-8f37-c8dfb799b760",
+      "name": "Edit Fields7"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-2.5-flash",
+          "mode": "list",
+          "cachedResultName": "models/gemini-2.5-flash"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=Extract only calendar events from these emails.\n\nReturn ONLY JSON.\n\nFormat:\n\n[\n{\n\"title\": \"\",\n\"date\": \"\",\n\"time\": \"\",\n\"description\": \"\"\n}\n]\n\nRules:\n\n* Ignore advertisements\n* Ignore promotions\n* Ignore newsletters\n* Ignore bank statements\n* Ignore account updates\n* Extract only meetings, interviews, webinars, college events, deadlines and appointments\n\nIf no events are found return:\n\n[]\n\nEmails:\n\n{{ JSON.stringify($json.data) }}\n"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        1680,
+        784
+      ],
+      "id": "3d5f767c-f4f2-46c0-b04d-cdb2693b0a6a",
+      "name": "Message a model1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "nHMvxIn8mQgW6zGO",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "language": "pythonNative",
+        "pythonCode": "import json\n\ntext = _input.item.json[\"text\"]\n\ntext = text.replace(\"```json\", \"\").replace(\"```\", \"\").strip()\n\nevents = json.loads(text)\n\nif len(events) == 0:\n    return []\n\nreturn [{\"json\": event} for event in events]"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2032,
+        784
+      ],
+      "id": "10215484-1894-40ef-983a-7c2d675011c8",
+      "name": "Code in Python"
+    },
+    {
+      "parameters": {
+        "calendar": {
+          "__rl": true,
+          "value": "ak.30.dmass@gmail.com",
+          "mode": "list",
+          "cachedResultName": "ak.30.dmass@gmail.com"
+        },
+        "start": "={{ $json.date }}T{{ $json.time }}:00",
+        "end": "={{ $json.date }}T11:00:00",
+        "additionalFields": {
+          "description": "={{ $json.description }}",
+          "summary": "={{ $json.title }}"
+        }
+      },
+      "type": "n8n-nodes-base.googleCalendar",
+      "typeVersion": 1.3,
+      "position": [
+        2288,
+        784
+      ],
+      "id": "d45ac15d-5c36-48e3-bb80-820f49aaa4a7",
+      "name": "Create an event",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "L68kOW6JMGPCaznl",
+          "name": "Google Calendar account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Get many messages": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get many messages1": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "Filter1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields7",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Aggregate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Message a model1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter1": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Filter2": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Get many messages2": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields2": {
+      "main": [
+        [
+          {
+            "node": "Filter2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get many messages3": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields3": {
+      "main": [
+        [
+          {
+            "node": "Filter3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter3": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 3
+          }
+        ]
+      ]
+    },
+    "Get many messages4": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields4": {
+      "main": [
+        [
+          {
+            "node": "Filter4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter4": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 4
+          }
+        ]
+      ]
+    },
+    "Get many messages5": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields5": {
+      "main": [
+        [
+          {
+            "node": "Filter5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter5": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 5
+          }
+        ]
+      ]
+    },
+    "Get many messages6": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields6": {
+      "main": [
+        [
+          {
+            "node": "Filter6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter6": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 6
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get many messages",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get many messages1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get many messages2",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get many messages3",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get many messages4",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get many messages5",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get many messages6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        []
+      ]
+    },
+    "Edit Fields7": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a text message": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model1": {
+      "main": [
+        [
+          {
+            "node": "Code in Python",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in Python": {
+      "main": [
+        [
+          {
+            "node": "Create an event",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "10084451-0351-4209-8ba3-25aa80e689b9",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "f87a95d93ccd2ec9ffb417ceda6229cd54050462742625a029358367160c8c57"
+  },
+  "id": "VqneTFV5yWKkjSzk",
+  "tags": []
+}
